@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Ade Calaculadora Pro</title>
+
+<!-- PWA Manifest completo com logo embutido -->
+<link rel="manifest" href="data:application/manifest+json,{
+  \"name\": \"Ade Calaculadora Pro\",
+  \"short_name\": \"AdeCalc\",
+  \"start_url\": \".\",
+  \"display\": \"standalone\",
+  \"background_color\": \"#010101\",
+  \"theme_color\": \"#00f2fe\",
+  \"orientation\": \"portrait\",
+  \"icons\": [{
+    \"src\": \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bgGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%23020617'/%3E%3C/linearGradient%3E%3ClinearGradient id='neonGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2300f2fe'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3ClinearGradient id='resultGrad' x1='0%25' y1='0%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%2322c55e'/%3E%3Cstop offset='100%25' stop-color='%230effb0'/%3E%3C/linearGradient%3E%3Cfilter id='glow'%3E%3CfeGaussianBlur stdDeviation='6' result='coloredBlur'/%3E%3CfeMerge%3E%3CfeMergeNode in='coloredBlur'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bgGrad)' stroke='url(%23neonGrad)' stroke-width='4'/%3E%3Cg opacity='0.15' stroke='%2300f2fe' stroke-width='1.5'%3E%3Cline x1='120' y1='200' x2='392' y2='200'/%3E%3Cline x1='120' y1='312' x2='392' y2='312'/%3E%3Cline x1='200' y1='140' x2='200' y2='372'/%3E%3Cline x1='312' y1='140' x2='312' y2='372'/%3E%3C/g%3E%3Crect x='136' y='120' width='240' height='64' rx='20' fill='%23010513' stroke='url(%23neonGrad)' stroke-width='2' filter='url(%23glow)'/%3E%3Ctext x='356' y='162' font-family='Orbitron,monospace' font-size='36' fill='url(%23resultGrad)' text-anchor='end' font-weight='bold' filter='url(%23glow)'%3E1234%3C/text%3E%3Cg transform='translate(140,210)'%3E%3Crect x='0' y='0' width='48' height='48' rx='14' fill='%23ef4444' opacity='0.9'/%3E%3Crect x='64' y='0' width='48' height='48' rx='14' fill='%236c5ce7' opacity='0.9'/%3E%3Crect x='128' y='0' width='48' height='48' rx='14' fill='%230ea5e9' opacity='0.9'/%3E%3Crect x='192' y='0' width='48' height='48' rx='14' fill='%230ea5e9' opacity='0.9'/%3E%3Crect x='0' y='60' width='48' height='48' rx='14' fill='%231e293b' opacity='0.9'/%3E%3Crect x='64' y='60' width='48' height='48' rx='14' fill='%231e293b' opacity='0.9'/%3E%3Crect x='128' y='60' width='48' height='48' rx='14' fill='%231e293b' opacity='0.9'/%3E%3Crect x='192' y='60' width='48' height='48' rx='14' fill='%230ea5e9' opacity='0.9'/%3E%3Crect x='0' y='120' width='48' height='48' rx='14' fill='%231e293b' opacity='0.9'/%3E%3Crect x='64' y='120' width='48' height='48' rx='14' fill='%231e293b' opacity='0.9'/%3E%3Crect x='128' y='120' width='48' height='48' rx='14' fill='%231e293b' opacity='0.9'/%3E%3Crect x='192' y='120' width='48' height='48' rx='14' fill='%230ea5e9' opacity='0.9'/%3E%3Crect x='0' y='180' width='48' height='48' rx='14' fill='%231e293b' opacity='0.9'/%3E%3Crect x='64' y='180' width='48' height='48' rx='14' fill='%231e293b' opacity='0.9'/%3E%3Crect x='128' y='180' width='112' height='48' rx='14' fill='url(%23neonGrad)' opacity='0.95'/%3E%3C/g%3E%3Ctext x='256' y='450' font-family='Orbitron,Segoe UI,monospace' font-size='48' fill='url(%23neonGrad)' text-anchor='middle' font-weight='900' letter-spacing='6' filter='url(%23glow)'%3EADE%3C/text%3E%3Ccircle cx='100' cy='100' r='3' fill='%2300f2fe' opacity='0.8'/%3E%3Ccircle cx='412' cy='400' r='2.5' fill='%2300f2fe' opacity='0.6'/%3E%3Ccircle cx='420' cy='90' r='2' fill='%230ea5e9' opacity='0.7'/%3E%3C/svg%3E\",
+    \"sizes\": \"512x512\",
+    \"type\": \"image/svg+xml\",
+    \"purpose\": \"any maskable\"
+  }]
+}">
+
+<!-- Favicon para web e instalação -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23020617' stroke='%2300f2fe' stroke-width='4'/%3E%3Ctext x='256' y='340' font-family='Orbitron,monospace' font-size='220' fill='%2300f2fe' text-anchor='middle' font-weight='bold'%3E⚡%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23020617' stroke='%2300f2fe' stroke-width='4'/%3E%3Ctext x='256' y='340' font-family='Orbitron,monospace' font-size='220' fill='%2300f2fe' text-anchor='middle' font-weight='bold'%3E⚡%3C/text%3E%3C/svg%3E">
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 20% 30%, #0a0f1e, #03050b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', 'Poppins', 'Orbitron', system-ui, -apple-system, 'Roboto', sans-serif;
+    padding: 16px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* fundo com grid tecnológico */
+  body::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: 
+      repeating-linear-gradient(90deg, rgba(0, 242, 254, 0.045) 1px, transparent 1px),
+      repeating-linear-gradient(0deg, rgba(0, 242, 254, 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* container principal - glassmorphism + animação flutuante */
+  .app {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(8, 12, 25, 0.82);
+    backdrop-filter: blur(18px);
+    border-radius: 56px;
+    padding: 20px 18px;
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 242, 254, 0.3), 0 0 28px rgba(0, 242, 254, 0.4);
+    transition: all 0.25s ease;
+    z-index: 2;
+    border: 1px solid rgba(0, 255, 255, 0.35);
+    animation: floatGlow 3.5s infinite alternate;
+  }
+
+  @keyframes floatGlow {
+    0% {
+      box-shadow: 0 20px 38px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 242, 254, 0.2), 0 0 15px rgba(0, 242, 254, 0.3);
+      transform: translateY(0px);
+    }
+    100% {
+      box-shadow: 0 28px 50px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(0, 242, 254, 0.6), 0 0 34px rgba(0, 242, 254, 0.7);
+      transform: translateY(-5px);
+    }
+  }
+
+  /* título exato: Ade Calaculadora Pro */
+  .title {
+    text-align: center;
+    font-size: 1.7rem;
+    font-weight: 800;
+    font-family: 'Orbitron', 'Segoe UI', monospace;
+    letter-spacing: 1.2px;
+    background: linear-gradient(135deg, #a5f0ff, #0ea5e9, #2dd4bf);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 14px rgba(0, 242, 254, 0.5);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .title span {
+    font-size: 1.6rem;
+    filter: drop-shadow(0 0 6px cyan);
+  }
+
+  /* display futurista */
+  .display {
+    width: 100%;
+    height: 85px;
+    background: #010513;
+    border: 1.5px solid rgba(0, 255, 255, 0.5);
+    border-radius: 36px;
+    color: #0effb0;
+    font-size: 2.6rem;
+    font-weight: 500;
+    font-family: 'Orbitron', 'Courier New', monospace;
+    text-align: right;
+    padding: 0 26px;
+    margin-bottom: 24px;
+    box-shadow: inset 0 6px 14px rgba(0,0,0,0.7), 0 0 20px rgba(0, 255, 255, 0.3);
+    letter-spacing: 1px;
+    backdrop-filter: blur(2px);
+  }
+
+  /* grade de botões - espaçosa para toque */
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  button {
+    height: 72px;
+    border: none;
+    border-radius: 32px;
+    font-size: 1.6rem;
+    font-weight: bold;
+    font-family: 'Segoe UI', 'Orbitron', system-ui;
+    cursor: pointer;
+    transition: all 0.1s linear;
+    background: rgba(18, 26, 48, 0.92);
+    backdrop-filter: blur(4px);
+    color: #eef5ff;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35), 0 0 10px rgba(0, 242, 254, 0.35);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+    touch-action: manipulation;
+  }
+
+  /* efeito ripple tecnológico */
+  button::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,255,255,0.8) 0%, rgba(0,255,255,0) 80%);
+    transform: translate(-50%, -50%);
+    transition: width 0.35s, height 0.35s;
+    pointer-events: none;
+  }
+
+  button:active::after {
+    width: 160px;
+    height: 160px;
+    opacity: 0.55;
+  }
+
+  button:active {
+    transform: scale(0.96);
+    box-shadow: 0 2px 0 rgba(0,0,0,0.35);
+  }
+
+  /* estilos específicos */
+  .num {
+    background: rgba(15, 25, 50, 0.96);
+    color: #d0f4ff;
+    font-weight: 600;
+    border-bottom: 3px solid #0ea5e9;
+  }
+
+  .num:active {
+    background: #21345f;
+    box-shadow: 0 0 16px #0ea5e9;
+  }
+
+  .op {
+    background: rgba(0, 100, 135, 0.88);
+    color: white;
+    border-bottom: 3px solid #00e0ff;
+  }
+
+  .op:active {
+    background: #0b7b9e;
+    box-shadow: 0 0 18px cyan;
+  }
+
+  .equal {
+    background: linear-gradient(145deg, #00c6a7, #0bacd3);
+    color: white;
+    text-shadow: 0 0 8px #00000066;
+    box-shadow: 0 6px 0 #006064;
+    border-bottom: none;
+    font-size: 1.9rem;
+  }
+
+  .equal:active {
+    background: linear-gradient(145deg, #0ae0bd, #1fcdfa);
+    box-shadow: 0 2px 0 #006064;
+  }
+
+  .clear {
+    background: #c72a2fee;
+    border-bottom: 3px solid #ff8a8a;
+  }
+
+  .clear:active {
+    background: #e34d52;
+    box-shadow: 0 0 16px #ff4d4d;
+  }
+
+  .back {
+    background: #6c5ce7ec;
+    border-bottom: 3px solid #b89eff;
+    font-size: 1.5rem;
+  }
+
+  .back:active {
+    background: #8a7af0;
+    box-shadow: 0 0 14px #c5aeff;
+  }
+
+  /* histórico com scroll suave */
+  .history {
+    margin-top: 8px;
+    background: rgba(2, 6, 23, 0.75);
+    backdrop-filter: blur(14px);
+    border-radius: 32px;
+    padding: 12px 14px;
+    max-height: 148px;
+    overflow-y: auto;
+    font-size: 0.8rem;
+    font-family: 'Fira Code', 'JetBrains Mono', monospace;
+    border: 1px solid rgba(0, 255, 255, 0.4);
+    box-shadow: inset 0 0 12px #00000055, 0 6px 18px rgba(0,0,0,0.5);
+  }
+
+  .history::-webkit-scrollbar {
+    width: 4px;
+  }
+  .history::-webkit-scrollbar-track {
+    background: #0a1030;
+    border-radius: 10px;
+  }
+  .history::-webkit-scrollbar-thumb {
+    background: #0ff;
+    border-radius: 10px;
+  }
+
+  .history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+    color: #8efff0;
+    font-weight: bold;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    border-bottom: 1px dashed rgba(0, 255, 255, 0.7);
+    padding-bottom: 6px;
+  }
+
+  .clear-history {
+    background: rgba(255, 70, 70, 0.25);
+    border: none;
+    color: #ffbbaa;
+    font-size: 0.7rem;
+    cursor: pointer;
+    box-shadow: none;
+    height: auto;
+    padding: 5px 14px;
+    border-radius: 60px;
+    transition: 0.15s;
+    font-weight: bold;
+  }
+
+  .clear-history:active {
+    background: #ff4d4d;
+    color: white;
+    transform: scale(0.97);
+  }
+
+  .history-item {
+    border-bottom: 1px solid rgba(0, 255, 255, 0.25);
+    padding: 7px 5px;
+    font-family: monospace;
+    font-size: 0.78rem;
+    color: #caf2ff;
+    transition: 0.12s;
+    animation: slideIn 0.2s ease;
+    word-break: break-all;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(20px);}
+    to { opacity: 1; transform: translateX(0);}
+  }
+
+  /* responsivo para qualquer telemóvel */
+  @media (max-width: 480px) {
+    .app { padding: 16px; max-width: 98%; }
+    button { height: 65px; font-size: 1.4rem; }
+    .display { font-size: 2.2rem; height: 76px; padding: 0 20px; }
+    .title { font-size: 1.45rem; }
+    .buttons { gap: 10px; }
+  }
+
+  @media (max-width: 380px) {
+    button { height: 58px; font-size: 1.25rem; }
+    .display { font-size: 1.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="title">
+    <span>🧮</span> ADE CALACULADORA PRO <span>⚡</span>
+  </div>
+
+  <input type="text" id="display" class="display" aria-label="visor da calculadora" disabled>
+
+  <div class="buttons">
+    <button class="clear" id="clearBtn">C</button>
+    <button class="back" id="backBtn">⌫</button>
+    <button class="op" data-op="%">%</button>
+    <button class="op" data-op="/">÷</button>
+
+    <button class="num" data-num="7">7</button>
+    <button class="num" data-num="8">8</button>
+    <button class="num" data-num="9">9</button>
+    <button class="op" data-op="*">×</button>
+
+    <button class="num" data-num="4">4</button>
+    <button class="num" data-num="5">5</button>
+    <button class="num" data-num="6">6</button>
+    <button class="op" data-op="-">-</button>
+
+    <button class="num" data-num="1">1</button>
+    <button class="num" data-num="2">2</button>
+    <button class="num" data-num="3">3</button>
+    <button class="op" data-op="+">+</button>
+
+    <button class="num" data-num="0">0</button>
+    <button class="num" data-num=".">.</button>
+    <button class="equal" id="equalBtn">=</button>
+    <button class="op" id="acBtn" style="background:#2c3e66;">AC</button>
+  </div>
+
+  <div class="history">
+    <div class="history-header">
+      <span>📟 HISTÓRICO · ADE PRO</span>
+      <button class="clear-history" id="clearHistoryBtn">🗑️ LIMPAR</button>
+    </div>
+    <div id="historyList"></div>
+  </div>
+</div>
+
+<script>
+  // ====================  CALCULADORA COMPLETA + OFFLINE (PWA) + RESPONSIVO ====================
+  const displayInput = document.getElementById('display');
+  const historyContainer = document.getElementById('historyList');
+
+  let lastResult = '';
+  let newExpression = false;
+  let currentExpr = '';
+
+  function updateDisplay(value) {
+    if (value === undefined || value === null) value = '';
+    displayInput.value = value;
+    currentExpr = value;
+  }
+
+  function getDisplay() {
+    return displayInput.value;
+  }
+
+  function prepareExpression(expr) {
+    let processed = expr.replace(/(\d+(?:\.\d+)?)%/g, (match, num) => {
+      return (parseFloat(num) / 100).toString();
+    });
+    processed = processed.replace(/×/g, '*').replace(/÷/g, '/');
+    if (/[^0-9+\-*/().% ]/g.test(processed.replace(/%/g, ''))) {
+      throw new Error('Expressão inválida');
+    }
+    return processed;
+  }
+
+  function evaluateSafe(expr) {
+    try {
+      let prepared = prepareExpression(expr);
+      const result = Function('"use strict";return (' + prepared + ')')();
+      if (!isFinite(result)) throw new Error('Infinito/divisão zero');
+      return parseFloat(result.toFixed(8));
+    } catch (err) {
+      throw new Error('ERRO SINTAXE');
+    }
+  }
+
+  function addToHistory(entryText) {
+    if (!entryText.trim()) return;
+    const historyDiv = historyContainer;
+    const item = document.createElement('div');
+    item.className = 'history-item';
+    item.textContent = entryText;
+    historyDiv.prepend(item);
+    while (historyDiv.children.length > 26) historyDiv.removeChild(historyDiv.lastChild);
+    
+    let stored = JSON.parse(localStorage.getItem('ade_calc_history_pro')) || [];
+    stored.unshift(entryText);
+    if (stored.length > 40) stored.pop();
+    localStorage.setItem('ade_calc_history_pro', JSON.stringify(stored));
+  }
+
+  function loadHistory() {
+    const stored = JSON.parse(localStorage.getItem('ade_calc_history_pro')) || [];
+    historyContainer.innerHTML = '';
+    if (stored.length === 0) {
+      const emptyMsg = document.createElement('div');
+      emptyMsg.className = 'history-item';
+      emptyMsg.style.opacity = '0.7';
+      emptyMsg.textContent = '⚡ Nenhum cálculo registrado';
+      historyContainer.appendChild(emptyMsg);
+    } else {
+      stored.forEach(entry => {
+        const item = document.createElement('div');
+        item.className = 'history-item';
+        item.textContent = entry;
+        historyContainer.appendChild(item);
+      });
+    }
+  }
+
+  function clearFullHistory() {
+    historyContainer.innerHTML = '';
+    localStorage.removeItem('ade_calc_history_pro');
+    const emptyMsg = document.createElement('div');
+    emptyMsg.className = 'history-item';
+    emptyMsg.style.opacity = '0.7';
+    emptyMsg.textContent = '✨ Histórico limpo!';
+    historyContainer.appendChild(emptyMsg);
+    setTimeout(() => {
+      if (historyContainer.children.length === 1 && historyContainer.children[0].textContent.includes('Histórico limpo')) {
+        historyContainer.children[0].textContent = '⚡ Nenhum cálculo registrado';
+      }
+    }, 1500);
+  }
+
+  function computeResult() {
+    let expr = getDisplay();
+    if (expr === '' || expr === 'ERROR') {
+      if (expr === 'ERROR') clearDisplayAll();
+      return;
+    }
+    try {
+      const rawResult = evaluateSafe(expr);
+      let resultStr = Number.isInteger(rawResult) ? rawResult.toString() : rawResult.toFixed(7).replace(/\.?0+$/, '');
+      const historyEntry = `${expr} = ${resultStr}`;
+      addToHistory(historyEntry);
+      updateDisplay(resultStr);
+      lastResult = resultStr;
+      newExpression = true;
+    } catch (err) {
+      addToHistory(`⚠️ ERRO: ${expr} = inválido`);
+      updateDisplay('ERROR');
+      lastResult = '';
+      newExpression = true;
+      displayInput.style.color = '#ff7777';
+      displayInput.style.textShadow = '0 0 6px red';
+      setTimeout(() => {
+        if (displayInput.value === 'ERROR') {
+          clearDisplayAll();
+        }
+        displayInput.style.color = '#0effb0';
+        displayInput.style.textShadow = '';
+      }, 950);
+    }
+  }
+
+  function clearDisplayAll() {
+    updateDisplay('');
+    lastResult = '';
+    newExpression = false;
+  }
+
+  function allClear() {
+    updateDisplay('');
+    lastResult = '';
+    newExpression = false;
+  }
+
+  function backspaceKey() {
+    if (newExpression && getDisplay() !== 'ERROR') {
+      clearDisplayAll();
+      return;
+    }
+    let curr = getDisplay();
+    if (curr === 'ERROR') {
+      clearDisplayAll();
+      return;
+    }
+    curr = curr.slice(0, -1);
+    updateDisplay(curr);
+    newExpression = false;
+  }
+
+  function appendValue(value) {
+    if (getDisplay() === 'ERROR') clearDisplayAll();
+    if (newExpression) {
+      if (/[0-9.]/.test(value)) {
+        updateDisplay(value);
+        newExpression = false;
+        return;
+      } else if (['+', '-', '*', '/', '%', '×', '÷'].includes(value)) {
+        let base = (lastResult !== '' && lastResult !== 'ERROR') ? lastResult : '0';
+        updateDisplay(base + value);
+        newExpression = false;
+        return;
+      } else {
+        updateDisplay(value);
+        newExpression = false;
+        return;
+      }
+    } else {
+      let current = getDisplay();
+      const lastChar = current.slice(-1);
+      const opList = ['+', '-', '*', '/', '%', '×', '÷'];
+      if (opList.includes(lastChar) && opList.includes(value)) {
+        updateDisplay(current.slice(0, -1) + value);
+      } else {
+        updateDisplay(current + value);
+      }
+    }
+  }
+
+  function initEventListeners() {
+    document.querySelectorAll('.num').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const num = btn.getAttribute('data-num');
+        if (num) appendValue(num);
+      });
+    });
+    document.querySelectorAll('.op').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        let op = btn.getAttribute('data-op');
+        if (!op) {
+          if (btn.innerText === '%') op = '%';
+          else if (btn.innerText === '÷') op = '/';
+          else if (btn.innerText === '×') op = '*';
+          else op = btn.innerText;
+        }
+        if (op) appendValue(op);
+      });
+    });
+    document.getElementById('clearBtn').addEventListener('click', () => clearDisplayAll());
+    document.getElementById('backBtn').addEventListener('click', backspaceKey);
+    document.getElementById('equalBtn').addEventListener('click', () => {
+      if (getDisplay() !== '' && getDisplay() !== 'ERROR') computeResult();
+      else if (getDisplay() === 'ERROR') clearDisplayAll();
+    });
+    document.getElementById('acBtn').addEventListener('click', () => allClear());
+    document.getElementById('clearHistoryBtn').addEventListener('click', () => clearFullHistory());
+  }
+
+  function setupKeyboard() {
+    window.addEventListener('keydown', (e) => {
+      const key = e.key;
+      if (/^[0-9]$/.test(key)) { e.preventDefault(); appendValue(key); }
+      else if (key === '.') { e.preventDefault(); appendValue('.'); }
+      else if (key === '+' || key === '-' || key === '*' || key === '/') { e.preventDefault(); appendValue(key); }
+      else if (key === '%') { e.preventDefault(); appendValue('%'); }
+      else if (key === 'Enter' || key === '=') { e.preventDefault(); if (getDisplay() !== '' && getDisplay() !== 'ERROR') computeResult(); else if (getDisplay() === 'ERROR') allClear();}
+      else if (key === 'Escape') { e.preventDefault(); allClear(); }
+      else if (key === 'Backspace') { e.preventDefault(); backspaceKey(); }
+      else if (key === 'c' || key === 'C') { if (!e.ctrlKey) { e.preventDefault(); clearDisplayAll(); } }
+      else if (key === 'Delete') { e.preventDefault(); allClear(); }
+    });
+  }
+
+  // Service Worker para modo offline (PWA)
+  function registerOfflineServiceWorker() {
+    if ('serviceWorker' in navigator) {
+      const swCode = `
+        const CACHE_NAME = 'ade-calc-v4';
+        const urlsToCache = ['./', './index.html'];
+        self.addEventListener('install', event => {
+          event.waitUntil(
+            caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache))
+          );
+          self.skipWaiting();
+        });
+        self.addEventListener('fetch', event => {
+          event.respondWith(
+            caches.match(event.request).then(response => {
+              if (response) return response;
+              return fetch(event.request).then(fetchRes => {
+                if (!fetchRes || fetchRes.status !== 200 || fetchRes.type !== 'basic') return fetchRes;
+                const responseToCache = fetchRes.clone();
+                caches.open(CACHE_NAME).then(cache => cache.put(event.request, responseToCache));
+                return fetchRes;
+              });
+            }).catch(() => caches.match('./'))
+          );
+        });
+        self.addEventListener('activate', event => {
+          event.waitUntil(
+            caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
+          );
+          self.clients.claim();
+        });
+      `;
+      const blob = new Blob([swCode], { type: 'application/javascript' });
+      const swUrl = URL.createObjectURL(blob);
+      navigator.serviceWorker.register(swUrl).then(reg => {
+        console.log('[AdeCalc] Service Worker registrado, modo offline ativo');
+        setTimeout(() => URL.revokeObjectURL(swUrl), 1000);
+      }).catch(err => console.warn('[AdeCalc] SW erro (ambiente local?)', err));
+    }
+  }
+
+  function init() {
+    loadHistory();
+    initEventListeners();
+    setupKeyboard();
+    updateDisplay('');
+    newExpression = false;
+    lastResult = '';
+    registerOfflineServiceWorker();
+  }
+
+  init();
+</script>
+</body>
+</html>
